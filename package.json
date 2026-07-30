@@ -1,0 +1,11 @@
+{
+  "name": "genius-kids-public-school",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend and static site for Genius Kid's Public School.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}

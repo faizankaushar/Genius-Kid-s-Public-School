@@ -33,12 +33,48 @@ if (cards.length) {
   });
 }
 
-document.querySelector('.admission-form')?.addEventListener('submit', (event) => {
+document.querySelector('.admission-form')?.addEventListener('submit', async (event) => {
   event.preventDefault();
-  alert('Thank you! Your admission enquiry has been received.');
   const form = event.target;
-  if (form && typeof form.reset === 'function') {
+
+  const formData = new FormData(form);
+  const payload = {
+    firstName: formData.get('firstName'),
+    lastName: formData.get('lastName'),
+    mobile: formData.get('mobile'),
+    email: formData.get('email'),
+    program: formData.get('program'),
+    privacyAccepted: formData.get('privacyAccepted') === 'on',
+  };
+
+  if (String(formData.get('captcha') || '').trim() !== '17') {
+    alert('Please enter the correct captcha answer.');
+    return;
+  }
+
+  const submitButton = form.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = 'Submitting...';
+
+  try {
+    const response = await fetch('/api/admissions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    const result = await response.json();
+    if (!response.ok || !result.ok) {
+      throw new Error(result.errors?.join('\n') || result.error || 'Unable to submit enquiry.');
+    }
+
+    alert('Thank you! Your admission enquiry has been received.');
     form.reset();
+  } catch (error) {
+    alert(error.message || 'Unable to submit enquiry. Please try again.');
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'Submit';
   }
 });
 

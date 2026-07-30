@@ -65,14 +65,14 @@
           <h2>Admissions Open</h2>
           <form class="admission-form">
             <div class="form-row">
-              <input type="text" placeholder="First Name*" required />
-              <input type="text" placeholder="Last Name*" required />
+              <input type="text" name="firstName" placeholder="First Name*" required />
+              <input type="text" name="lastName" placeholder="Last Name*" required />
             </div>
             <div class="form-row">
-              <input type="tel" placeholder="Mobile Number*" required />
-              <input type="email" placeholder="Email ID*" required />
+              <input type="tel" name="mobile" placeholder="Mobile Number*" required />
+              <input type="email" name="email" placeholder="Email ID*" required />
             </div>
-            <select required>
+            <select name="program" required>
               <option value="">Select a Program*</option>
               <option>Playgroup</option>
               <option>Nursery</option>
@@ -83,10 +83,10 @@
             </select>
             <div class="captcha">
               <span>4 + 13 = ?</span>
-              <input type="text" placeholder="Answer*" required />
+              <input type="text" name="captcha" placeholder="Answer*" required />
             </div>
             <label class="checkbox">
-              <input type="checkbox" checked />
+              <input type="checkbox" name="privacyAccepted" checked />
               <span>I have read and agree to the Privacy Policy.</span>
             </label>
             <button type="submit">Submit</button>
